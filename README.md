@@ -3,6 +3,8 @@
 
 Emacs is the display server. Headless Chromium is the renderer, using either [CloakBrowser](https://cloakbrowser.dev) (default, anti-fingerprinting, closed-source patches) or vanilla Playwright Chromium (fully open source). Frame transport uses CDP screencast. Emacs simulation keys pass through to the browser (similar to EXWM), and an optional `embr-vimium-mode` provides modal navigation for evil-mode users. For the best rendering performance, run an Emacs with native canvas image support (Emacs 32 and newer): embr detects it at startup and blits frames straight into a pixel buffer through a small C module, and falls back to a JPEG file per frame on older Emacs. See [Native canvas rendering](#native-canvas-rendering-emacs-32). Canvas images were [mainlined into Emacs](https://debbugs.gnu.org/cgi/bugreport.cgi?bug=80281) in July 2026, with embr as a proof of concept that canvas enables real-time buffer rendering in Emacs.
 
+<p align="center"><a href="https://github.com/sponsors/a-schaefers"><img alt="Sponsor me on GitHub" src="https://img.shields.io/badge/Sponsor%20me-on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white"></a></p>
+
 ![embr screenshot](assets/screenshot-v2.png)
 
 ## Prerequisites
