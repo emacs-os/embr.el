@@ -127,6 +127,14 @@ Emacs 32 includes native canvas images: an image whose pixel buffer a dynamic mo
 
 We no longer recommend a specific Emacs patch. For the best support, run an Emacs with native canvas support included, which means Emacs 32 or newer: your distribution's development package (for example `emacs-git` on Arch) or a build of the [Emacs master branch](https://git.savannah.gnu.org/cgit/emacs.git).
 
+> **Known good commit (December 2026):** current Emacs master has a regression on Cairo builds (we hit it on pgtk/Wayland) where canvas images stop updating: frames arrive, but the screen keeps showing a stale snapshot or noise. It came in with commit `c9f0656d475` ("Improve performance when working with large images in Cairo", November 21, 2026), which caches a copy of each image that canvas updates never refresh. Until it is fixed upstream, build master at the commit just before it, which is tested and works with embr's canvas backend:
+>
+> ```sh
+> git checkout 0f36c102a857239f4d04364b64d48f800215bbbe
+> ```
+>
+> Emacs 32 is still in development, and this is exactly the kind of bug that gets fixed long before a release, so expect canvas to work on plain master again well before Emacs 32 ships.
+
 `M-x embr-backend-info` shows the active backend and the result of the canvas probe. If the module was built against the wrong `emacs-module.h` (for example a header left behind by an older Emacs), rebuild it against the header of the Emacs you run, then restart Emacs:
 
 ```sh
