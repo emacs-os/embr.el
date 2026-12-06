@@ -3451,6 +3451,28 @@ DESCRIPTION is shown in the prompt."
     (define-key map (kbd embr-dispatch-key) #'embr-dispatch)
     map))
 
+(defvar embr--override-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd embr-dispatch-key) #'embr-dispatch)
+    (define-key map [wheel-down] #'embr-scroll-down)
+    (define-key map [wheel-up] #'embr-scroll-up)
+    (define-key map [wheel-left] #'embr-scroll-left)
+    (define-key map [wheel-right] #'embr-scroll-right)
+    map)
+  "Keys of `embr-mode' that no minor mode may shadow.
+A global minor mode's keymap wins over a major mode's, so
+`pixel-scroll-precision-mode' would take the wheel and scroll the
+one-line buffer, and `tab-bar-history-mode', which binds C-c <left>,
+would make the dispatch key a prefix.  This map is in
+`emulation-mode-map-alists', which comes before every minor mode.")
+
+(defvar-local embr--override-flag nil
+  "Non-nil means `embr--override-map' is active in this buffer.")
+
+(defvar embr--emulation-alist
+  `((embr--override-flag . ,embr--override-map))
+  "Entry of `emulation-mode-map-alists' for `embr--override-map'.")
+
 ;; ── Major mode ─────────────────────────────────────────────────────
 
 (define-derived-mode embr-mode nil "embr"
@@ -3460,6 +3482,10 @@ DESCRIPTION is shown in the prompt."
   ;; making the active tab indistinguishable from inactive tabs.
   (setq-local global-hl-line-mode nil)
   (hl-line-mode -1)
+  ;; The dispatch key and the wheel stay embr's, whatever minor modes
+  ;; are on (see `embr--override-map').
+  (add-to-list 'emulation-mode-map-alists 'embr--emulation-alist)
+  (setq-local embr--override-flag t)
   ;; Make per-session state buffer-local so multiple instances
   ;; (e.g. normal + incognito) each have their own daemon.
   (setq-local embr--process nil)
